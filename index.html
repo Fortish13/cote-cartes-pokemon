@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Cote des cartes Pokémon</title>
+<meta name="claude:search" content="Base de données des cartes Pokémon en français : collections classées par valeur, meilleures cartes de chaque extension, prix des boosters scellés, recherche parmi environ 21 000 cartes, calcul de rentabilité des boosters selon les taux de tirage, calendrier des extensions à venir et classeur personnel chiffré. Bandeau jaune vif, barres bleues et rouges, tuiles colorées par type. Alias : argus Pokémon, cote TCG, price guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14151b);--ink:light-dark(#14151b,#f3f2ec);--mut:light-dark(#5a5d68,#a9acb8);--line:light-dark(#dfe0e4,#33353f);--soft:light-dark(#f2f3f5,#1f2129);--blue:light-dark(#2440c4,#8ea2ff);--red:light-dark(#d3202f,#ff6b74);--up:light-dark(#0a7a45,#5fd39a);--y:#ffd21f;--c1:light-dark(#2440c4,#3987e5);--c2:light-dark(#d3202f,#e66767)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(16px,calc(50vw - 600px))}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800}h2{font-size:clamp(26px,3.5vw,38px);line-height:1.1;font-weight:800}h3{font-size:20px;line-height:1.2}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;max-width:100%}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}a{color:var(--blue)}
+.mut{color:var(--mut);font-size:14px}.up{color:var(--up)}.down{color:var(--red)}[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--y);color:#14151b;padding-block:28px 24px}
+header p{max-width:62ch;margin-top:10px}
+#fan{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding:4px 4px 10px;min-height:216px}
+#live{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;font-size:15px}#refresh{background:#14151b;color:#fff;border-color:#14151b;font-weight:600;padding-inline:20px}#refresh:disabled{opacity:.6}
+#fan .tile{flex:0 0 148px;scroll-snap-align:start}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;border:0;border-radius:0;background:none;font-weight:600;border-bottom:4px solid transparent;white-space:nowrap;padding-inline:12px}
+nav button[aria-current=page]{border-color:var(--red)}
+.tile{position:relative;aspect-ratio:5/7;border:5px solid #ffd21f;outline:1px solid #14151b33;border-radius:9px;padding:9px;text-align:left;display:flex;flex-direction:column;color:#14151b;background:linear-gradient(160deg,var(--a),var(--b));overflow:hidden;width:100%;line-height:1.2}
+header .tile{border-color:#fff}
+.tile b{font-size:15px;overflow-wrap:anywhere}.tile small{font-size:13px}.tile i{font:800 40px/1 Archivo,sans-serif;margin:auto 0;opacity:.22;overflow:hidden;white-space:nowrap}
+.tile strong{font-size:19px;font-weight:800}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+<header class="band"><h1>Cote des cartes Pokémon</h1><p id="lead">Chargement de la base de cartes…</p><div id="live"><button id="refresh">Actualiser</button><span id="livemsg" role="status"></span></div><div id="fan" aria-label="Les cartes les plus chères"></div></header>
+<nav class="band" aria-label="Rubriques"><button data-go="collections">Collections</button><button data-go="rentabilite">Rentabilité</button><button data-go="avenir">À venir</button><button data-go="cartes">Cartes</button><button data-go="classeur">Classeur</button><button data-go="methode">Méthode</button></nav>
+<style>
+main{padding-block:26px 60px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.tools input[type=search]{flex:1 1 220px}.tools select{flex:0 1 auto}
+.tools label{display:flex;align-items:center;gap:8px;min-height:44px}.tools label input{min-height:0;width:20px;height:20px}
+.tools .px{width:112px}
+.set{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0;background:none}
+.set:hover h3{color:var(--blue)}
+.set .rk{font-weight:800;font-size:22px;grid-row:span 3}.set .v{font-weight:800;font-size:20px}
+.bar{grid-column:2/4;height:12px;margin:5px 0;background:var(--soft)}.bar span{display:flex;height:100%;background:var(--blue)}.bar em{background:var(--red)}
+.set .best{grid-column:2/4;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px}
+.cell p{font-size:14px;line-height:1.3;margin-top:6px}.cell .own{font-weight:600;color:var(--blue)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:18px 0 26px;padding-block:14px;border-block:2px solid var(--ink)}
+.kpi b{display:block;font-size:26px;line-height:1.15;font-weight:800}
+.top{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 10px;width:100%;border:0;text-align:left;padding:7px 0;border-radius:0;background:none}
+.top .bar{height:8px;margin:3px 0}.sec{margin:30px 0 12px}
+#hist{grid-column:1/-1}.per{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.per button{padding-inline:14px}.per button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plot{position:relative}.plot svg{display:block;width:100%;height:210px;touch-action:pan-y}.plot text{font-size:13px;fill:var(--mut)}.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.lg span::before{content:"";display:inline-block;width:16px;height:3px;margin-right:7px;vertical-align:middle;background:var(--k)}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap}details table{border-collapse:collapse;width:100%;font-size:14px}details td,details th{padding:5px 8px 5px 0;border-top:1px solid var(--line);text-align:right}details td:first-child,details th:first-child{text-align:left}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue)}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(680px,calc(100vw - 24px));padding:18px;max-height:92vh;overflow:auto}
+dialog::backdrop{background:#000a}.det{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px}
+.det dl{display:grid;grid-template-columns:1fr auto;margin:12px 0;gap:0}.det dt,.det dd{margin:0;padding:6px 0;border-top:1px solid var(--line)}.det dd{font-weight:600;text-align:right}
+.qty{display:flex;align-items:center;gap:10px;margin:12px 0}.qty button{width:48px;font-weight:800}.qty output{font-weight:800;font-size:20px;min-width:24px;text-align:center}
+.warn{background:var(--soft);padding:10px 12px;font-size:14px;border-radius:8px}
+.prose{max-width:68ch}.prose h3{margin:24px 0 6px}.prose p{margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:14px;color:var(--mut)}
+.file{position:relative;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}.tools .file input{position:absolute;inset:0;width:100%;height:100%;opacity:0}.file:focus-within{outline:3px solid var(--blue)}
+@media(max-width:560px){#v-collections .tools,#list .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tools input[type=search],.tools label{grid-column:1/-1}.tools select,.tools .px{width:100%}nav{gap:0}nav button{padding-inline:9px}.grid,.more{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:32px minmax(0,1fr) auto}.det{grid-template-columns:minmax(0,1fr)}.det>.tile{width:170px;margin:auto}.kpi{grid-template-columns:1fr 1fr}}
+</style>
+<main class="band">
+<section id="v-collections"><h2>Classement des collections</h2><p class="mut">Valeur d’un exemplaire de chaque carte. En rouge, la part des 5 meilleures cartes. Touchez une collection pour l’ouvrir.</p>
+<div class="tools"><input type="search" id="sq" placeholder="Chercher une collection" aria-label="Chercher une collection"><select id="sser" aria-label="Époque"></select><select id="ssort" aria-label="Trier les collections"><option value="v">Valeur totale</option><option value="best">Meilleure carte</option><option value="avg">Valeur moyenne par carte</option><option value="hit">Part de cartes au-dessus du prix du booster</option><option value="evo">Hausse des cotes</option><option value="bp">Prix du booster</option><option value="date">Plus récentes</option><option value="old">Plus anciennes</option></select><select id="sper" aria-label="Période des évolutions"><option value="1">sur 1 mois</option><option value="3" selected>sur 3 mois</option><option value="6">sur 6 mois</option></select><label><input type="checkbox" id="sprom">Promos et mini-séries</label></div><div id="sets"></div></section>
+<section id="v-set" hidden></section>
+<style>
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px;margin:16px 0}.sim label{display:block;font-size:14px;color:var(--mut)}.sim label>*{display:block;width:100%;color:var(--ink);font-size:16px;margin-top:3px}.sim input[type=range]{padding:0;accent-color:var(--blue)}
+.verdict{font-size:20px;font-weight:600;line-height:1.35;max-width:60ch;margin:18px 0 4px}
+.rate{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.roi{position:relative}.roi::after{content:"";position:absolute;left:66.67%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+</style>
+<section id="v-rentabilite" hidden><h2>Ouvrir des boosters, est-ce rentable ?</h2><p class="mut">Gain moyen attendu selon les taux de tirage mesurés et les cotes du jour. Tous les réglages sont modifiables.</p>
+<div class="sim"><label>Extension<select id="rset"></select></label><label>Achat<select id="rfmt"><option value="1">1 booster</option><option value="9">Coffret, 9 boosters</option><option value="36">Display, 36 boosters</option></select></label><label>Prix payé, en €<input id="rprix" type="number" min="0" step="0.01" inputmode="decimal"></label><label>Frais de vente, en %<input id="rfrais" type="number" min="0" max="60" value="10" inputmode="numeric"></label><label>Ignorer les cartes sous, en €<input id="rmin" type="number" min="0" step="0.5" value="1" inputmode="decimal"></label><label>Variation future des cotes : <output id="rvaro" style="display:inline">0 %</output><input id="rvar" type="range" min="-60" max="200" step="5" value="0"></label></div>
+<div id="rout"></div><h3 class="sec">Classement des extensions</h3><p class="mut">Part du prix récupérée en moyenne, avec les mêmes réglages et le prix du marché. Le trait noir marque l’équilibre (100 %).</p><div id="rrank"></div></section>
+<style>
+.next{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:6px 28px;padding:20px 0;border-top:2px solid var(--ink)}.next .j{font-size:44px;line-height:1;font-weight:800;color:var(--red)}.next ul{margin:8px 0;padding-left:20px}
+@media(max-width:560px){.next{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-avenir" hidden></section>
+<section id="v-cartes" hidden><h2>Toutes les cartes</h2></section>
+<section id="v-classeur" hidden></section>
+<section id="v-methode" class="prose" hidden></section>
+<div id="list" hidden><div class="tools"><input type="search" id="q" placeholder="Nom français ou anglais, numéro, artiste" aria-label="Chercher une carte"><select id="csort" aria-label="Trier les cartes"><option value="d">Plus chères</option><option value="a">Moins chères</option><option value="evo">Plus fortes hausses</option><option value="dn">Plus fortes baisses</option><option value="n">Ordre du set</option></select><select id="cper" aria-label="Période des évolutions"><option value="1">sur 1 mois</option><option value="3" selected>sur 3 mois</option><option value="6">sur 6 mois</option></select><select id="cser" aria-label="Époque"></select><select id="crar" aria-label="Rareté"></select><select id="ctyp" aria-label="Type"></select><input class="px" id="pmin" type="number" min="0" inputmode="decimal" placeholder="Min €" aria-label="Prix minimum"><input class="px" id="pmax" type="number" min="0" inputmode="decimal" placeholder="Max €" aria-label="Prix maximum"><label><input type="checkbox" id="cfra">Masquer les cotes fragiles</label><button id="creset">Effacer</button></div><p class="mut" id="count" aria-live="polite"></p><div class="grid" id="cards"></div><p style="text-align:center;margin-top:22px"><button id="more">Voir plus de cartes</button></p></div>
+</main>
+<footer class="band"><p id="stamp"></p><p>Outil de fan sans lien avec The Pokémon Company, Nintendo, Cardmarket ou TCGplayer. Cotes indicatives, pas une estimation d’expert.</p></footer>
+<dialog id="dlg" aria-label="Détail de la carte"></dialog>
+<script>window.__LIVE=1</script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const SOLO=!!window.__DATA, KEY='poke-cote',LIVE=SOLO||!!window.__LIVE;
+const TY={Gra:['Plante','#d9efb0','#6fb04a'],Fir:['Feu','#ffd3a8','#ee6a3a'],Wat:['Eau','#c4e7fb','#4a9bd6'],Lig:['Électrique','#fff2ae','#f0c022'],Psy:['Psy','#ecd4f3','#a86bbd'],Fig:['Combat','#f0d3b5','#bd7443'],Dar:['Obscurité','#c3cbd2','#5f7180'],Met:['Métal','#eceff1','#9eabb4'],Fai:['Fée','#ffdcea','#e889ae'],Dra:['Dragon','#eee0a8','#b39a3c'],Col:['Incolore','#f7f5ef','#c9c4b6'],Trn:['Dresseur','#dfe7ff','#8b9fd8'],Ene:['Énergie','#eee','#bbb']};
+const RA={'':'Non précisée',None:'Sans rareté',Common:'Commune',Uncommon:'Peu commune',Rare:'Rare','Rare Holo':'Rare holo','Holo Rare':'Rare holo','Ultra Rare':'Ultra rare','Secret Rare':'Secrète','Double rare':'Double rare','Illustration rare':'Illustration rare','Special illustration rare':'Illustration spéciale rare','Hyper rare':'Hyper rare','Mega Hyper Rare':'Méga hyper rare','Shiny rare':'Chromatique rare','Shiny Ultra Rare':'Chromatique ultra rare','Holo Rare V':'Rare holo V','Holo Rare VMAX':'Rare holo VMAX','Holo Rare VSTAR':'Rare holo VSTAR','Shiny rare V':'Chromatique V','Shiny rare VMAX':'Chromatique VMAX','Radiant Rare':'Radieuse','Amazing Rare':'Magnifique','ACE SPEC Rare':'HIGH-TECH','Classic Collection':'Collection classique','Rare Holo LV.X':'Rare holo NIV.X','LEGEND':'LÉGENDE','Rare PRIME':'Prime','Full Art Trainer':'Dresseur full art'};
+const eur=v=>!v?'–':v.toLocaleString('fr-FR',{minimumFractionDigits:v<100?2:0,maximumFractionDigits:v<100?2:0})+' €';
+const pct=x=>x==null?'':`<span class="num ${x>=0?'up':'down'}">${x>=0?'+':'−'}${Math.abs(x*100).toLocaleString('fr-FR',{maximumFractionDigits:0})} %</span>`;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const med=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const day=d=>d?new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+let META,SETS,CARDS,byId={},setOf={},own={},ready=false,save=()=>{},PER=3,tab='collections',cur=null,shown=60,hits=[];
+
+// Cote d'une carte : fonction pure
+function cote(c,usd){
+  const v=[c.trend,c.a7,c.a30].filter(x=>x>0),cm=med(v),us=c.us>0?c.us/usd:null;
+  if(cm&&us){const hi=Math.max(cm,us),lo=Math.min(cm,us);return hi>=5&&hi/lo>=4?{p:lo,f:'ecart'}:{p:cm,f:''}}
+  const p=cm||us||0;return{p,f:p>=50?'seule':''};
+}
+// Évolution : filtre sur le prix de départ seulement (filtrer sur le prix final gonflerait les hausses)
+function evol(now,old){const r=old>=2&&now>0?now/old:0;return r>=1/3&&r<=3?r-1:null}
+function compute(){
+  for(const s of SETS){s.cards=[];s.pools=null}
+  for(const c of CARDS){const r=cote(c,META.usd);c.p=r.p;c.f=r.f;c.evo=evol(c.trend,c.old);c.set.cards.push(c)}
+  for(const s of SETS){
+    const L=s.cards.sort((a,b)=>b.p-a.p);s.v=L.reduce((t,c)=>t+c.p,0);s.best=L[0]?.p||0;s.avg=s.v/L.length;s.t5=L.slice(0,5).reduce((t,c)=>t+c.p,0);
+    const e=L.filter(c=>c.old>=2&&c.trend>0).map(c=>c.trend/c.old-1); /* sans borne ni filtre : la médiane suffit */s.evo=e.length>=8?med(e):null;
+    s.boost=s.bp?s.bp/META.usd:null;s.nhit=s.boost?L.filter(c=>c.p>s.boost).length:0;s.hit=s.boost?s.nhit/L.length:null;
+  }
+}
+const tile=(c,tag='button')=>{const t=TY[c.ty]||TY.Col;
+  const src=LIVE&&c.img?`https://assets.tcgdex.net/${c.img==1?'fr':'en'}/${META.path[c.sid]}/${c.sid}/${c.n}/low.webp`:'';
+  return`<${tag} class="tile" ${tag=='button'?`data-card="${E(c.id)}" aria-label="${E(c.fr)}, ${E(c.set.fr)}, ${eur(c.p)}"`:''} style="--a:${t[1]};--b:${t[2]}"><b>${E(c.fr)}</b><small>${E(t[0])}</small><i>${E(c.n)}</i><small>${E(c.set.fr)}</small><strong class="num">${eur(c.p)}</strong>${src?`<img loading="lazy" alt="" src="${E(src)}">`:''}</${tag}>`};
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
+const cell=c=>`<div class="cell">${tile(c)}<p><b>${E(c.fr)}</b> <span class="mut">${E(c.n)}</span><br><span class="mut">${E(c.set.fr)} · ${E(rn(c))}</span><br><b class="num">${eur(c.p)}</b>${c.f?' <span class="mut">fragile</span>':''} ${pct(c.evo)}${own[c.id]?` <span class="own">×${own[c.id]}</span>`:''}</p></div>`;
+const rn=c=>RA[META.rar[c.r]]||META.rar[c.r];
+
+function drawSets(){
+  const q=norm($('sq').value),ser=$('sser').value,k=$('ssort').value,pr=$('sprom').checked;
+  let L=SETS.filter(s=>(pr||s.kind=='x')&&(!ser||s.ser==ser)&&(!q||norm(s.fr+' '+s.en+' '+s.id).includes(q)));
+  const f={v:s=>s.v,best:s=>s.best,avg:s=>s.avg,hit:s=>s.hit,evo:s=>s.evo,bp:s=>s.boost,date:s=>Date.parse(s.date)||0,old:s=>-(Date.parse(s.date)||9e15)}[k];
+  if(['hit','evo','bp'].includes(k))L=L.filter(s=>f(s)!=null);
+  L.sort((a,b)=>f(b)-f(a));const max=Math.max(1,...L.map(s=>s.v));
+  const extra={avg:s=>eur(s.avg)+' par carte',best:s=>eur(s.best)+' la meilleure',hit:s=>`${s.nhit} cartes sur ${s.cards.length} au-dessus du booster (${eur(s.boost)})`,evo:s=>pct(s.evo)+' en médiane',bp:s=>eur(s.boost)+' le booster'}[k];
+  $('sets').innerHTML=L.map((s,i)=>`<button class="set" data-set="${E(s.id)}"><span class="rk num">${i+1}</span><span><h3>${E(s.fr)}</h3><span class="mut">${E(META.series[s.ser]||s.ser)} · ${E(s.date.slice(0,4))} · ${s.cards.length} cartes</span></span><span class="v num">${eur(s.v)}</span><span class="bar"><span style="width:${Math.max(.6,s.v/max*100)}%"><em style="width:${s.v?s.t5/s.v*100:0}%"></em></span></span><span class="best">${extra?`<b>${extra(s)}</b><br>`:''}${s.cards.slice(0,3).filter(c=>c.p).map(c=>`${E(c.fr)} <b class="num">${eur(c.p)}</b>`).join(' · ')}</span></button>`).join('')||'<p>Aucune collection ne correspond à ces filtres.</p>';
+}
+function drawSet(s){
+  const top=s.cards.slice(0,10).filter(c=>c.p),max=top[0]?.p||1,have=s.cards.filter(c=>own[c.id]).length;
+  const rk=SETS.filter(x=>x.kind==s.kind).sort((a,b)=>b.v-a.v).indexOf(s)+1;
+  const k=[['Valeur du set',eur(s.v)],[s.kind=='x'?'Rang parmi les extensions':'Rang parmi les promos',rk],['Médiane sur '+PER+' mois',s.evo==null?'–':pct(s.evo)],['Part des 5 meilleures',s.v?Math.round(s.t5/s.v*100)+' %':'–'],['Booster scellé',eur(s.boost)],['Display',eur(s.bb?s.bb/META.usd:0)],['Coffret Dresseur d’Élite',eur(s.etb?s.etb/META.usd:0)],['Dans mon classeur',have+' / '+s.cards.length]];
+  $('v-set').innerHTML=`<button data-go="collections">Retour au classement</button><h2 style="margin-top:14px">${E(s.fr)}</h2><p class="mut">${s.en!=s.fr?E(s.en)+' · ':''}${E(META.series[s.ser]||s.ser)}${s.date?' · sortie le '+day(s.date):''}</p><div class="kpi">${k.map(x=>`<div><b class="num">${x[1]}</b><span class="mut">${x[0]}</span></div>`).join('')}</div>${s.boost?`<p>${s.nhit} cartes sur ${s.cards.length} valent plus que le booster. <span class="mut">Les plus chères sont aussi les plus rares à tirer.</span></p>`:''}${RATES[s.id]?`<p style="margin-top:12px"><button data-rent="${E(s.id)}">Ouvrir des boosters, est-ce rentable ?</button></p>`:''}<h3 class="sec">Les meilleures cartes</h3>${top.map((c,i)=>`<button class="top" data-card="${E(c.id)}"><b>${i+1}</b><span>${E(c.fr)} <span class="mut">${E(c.n)} · ${E(rn(c))}${c.f?' · fragile':''}</span><span class="bar" style="display:block"><span style="width:${c.p/max*100}%;${i<5?'background:var(--red)':''}"></span></span></span><b class="num">${eur(c.p)}</b></button>`).join('')}<div id="shist"></div><h3 class="sec">Toutes les cartes du set</h3>`;drawSetHist(s);
+}
+// Taux par booster : comptages publiés (TCGplayer, eBay pour Foudre Noire et Flamme Blanche, relevés communautaires sinon)
+const DR='Double rare',UR='Ultra Rare',IR='Illustration rare',SI='Special illustration rare',HR='Hyper rare',MH='Mega Hyper Rare',AC='ACE SPEC Rare';
+const T=(d,u,i,s,k,g,x)=>({[DR]:1/d,[UR]:1/u,...(i?{[IR]:1/i}:{}),[SI]:1/s,...(g?{[k]:1/g}:{}),...x}),ace={[AC]:1/20};
+const RATES={
+ sv01:T(7,15,13,32,HR,54),sv02:T(7,15,13,32,HR,57),sv03:T(7,15,13,32,HR,52),'sv03.5':T(8,16,12,32,HR,51),sv04:T(6,15,13,47,HR,82),
+ 'sv04.5':T(6,15,14,58,HR,62,{'Shiny rare':.2544,'Shiny Ultra Rare':.0772}),sv05:T(6,15,13,86,HR,139,ace),sv06:T(6,15,13,86,HR,146,ace),sv07:T(6,15,13,90,HR,137,ace),sv08:T(6,15,13,87,HR,188,ace),
+ 'sv08.5':T(6,13,0,45,HR,180,{[AC]:1/21}),sv09:T(5,15,12,86,HR,137),sv10:T(5,16,12,94,HR,149),'sv10.5b':T(5,17,6,80),'sv10.5w':T(5,17,6,80),
+ me01:T(5,12,9,101,MH,1260),me02:T(5,12,9,80,MH,1260),'me02.5':T(5,21,9,70,MH,540,{'Mega Attack Rare':1/29}),me03:T(5,12,9,81,MH,1786),me04:T(5,12,9,83,MH,956),
+ me05:{[DR]:.2102,[UR]:.083,[IR]:.1101,[SI]:.0125,[MH]:1/1081},me06:{[DR]:.23,[UR]:.09,[IR]:.10,[SI]:1/80,[MH]:1/1081},
+ '30th':{'Pikachu Rare':1,[DR]:1/5,[IR]:1/5,[SI]:.0488,'Futuristic Rare':1/120}};
+const NOTE={'sv08.5':'Les foils Master Ball et Poké Ball ne sont pas comptés, faute de cote séparée.','sv10.5b':'Aucun taux fiable n’existe pour les cartes « Black White Rare » : le résultat est un minimum.','sv10.5w':'Aucun taux fiable n’existe pour les cartes « Black White Rare » : le résultat est un minimum.',me06:'Estimation : 252 boosters comptés seulement, et les raretés les plus hautes reprennent les taux de Nuit Noire.','30th':'Les trois Mew RGB (taux inconnu, très rares) et la Collection classique ne sont pas comptés : le résultat est un minimum.'};
+const pools=s=>s.pools||=Object.entries(RATES[s.id]).map(([r,p])=>({r,p,L:s.cards.filter(c=>META.rar[c.r]==r&&(s.id!='30th'||c.sid=='30th'))})).filter(x=>x.L.length);
+const net=(c,o)=>c.p>=o.min?c.p*(1-o.fee)*(1+o.v):0;
+// Cartes ordinaires d'un booster : 4 communes, 3 peu communes, 1 rare si le slot n'est pas pris (médianes)
+function bulk(s,o){if(o.min>0||s.id=='30th')return 0;const m=r=>med(s.cards.filter(c=>META.rar[c.r]==r).map(c=>c.p))||0,R=RATES[s.id];return(4*m('Common')+3*m('Uncommon')+(1-R[DR]-R[UR])*m('Rare'))*(1-o.fee)*(1+o.v)}
+function ev(s,o){const D=pools(s).map(x=>({...x,mean:x.L.reduce((t,c)=>t+net(c,o),0)/x.L.length}));D.forEach(x=>x.ev=x.p*x.mean);return{D,v:D.reduce((t,x)=>t+x.ev,0)+bulk(s,o)}}
+// Même booster aux cotes de départ : somme pondérée ancienne / actuelle, sur les cartes ayant les deux
+function evThen(s){let a=0,b=0;for(const x of pools(s))for(const c of x.L)if(c.old>0&&c.trend>0){const w=x.p/x.L.length;a+=w*c.old;b+=w*c.trend}return a?b/a-1:null}
+function simul(s,o,n,price,N=4000){
+  const P=pools(s).map(x=>[x.p,x.L.map(c=>net(c,o))]),base=bulk(s,o)*n,out=new Float64Array(N);let win=0;
+  for(let i=0;i<N;i++){let t=base;for(let k=0;k<n;k++)for(const[p,L]of P)if(Math.random()<p)t+=L[Math.random()*L.length|0];out[i]=t;if(t>=price)win++}
+  out.sort();return{win:win/N,med:out[N>>1],lo:out[N*.1|0],hi:out[N*.9|0],mean:out.reduce((a,b)=>a+b,0)/N}}
+const PRICE=(s,n)=>{const x=n==1?s.bp:n==9?s.etb:s.bb;return x?x/META.usd:null};
+const opts=()=>({fee:Math.min(.6,Math.max(0,(+$('rfrais').value||0)/100)),min:Math.max(0,+$('rmin').value||0),v:(+$('rvar').value||0)/100});
+const p0=x=>Math.round(x*100)+' %',p1=x=>x>0&&x<.01?'moins de 1 %':p0(x);
+function setPrice(){const s=SETS.find(x=>x.id==$('rset').value),p=PRICE(s,+$('rfmt').value);$('rprix').value=p?p.toFixed(2):''}
+function drawRent(){
+  const s=SETS.find(x=>x.id==$('rset').value),n=+$('rfmt').value,o=opts(),price=+$('rprix').value||0;$('rvaro').textContent=(o.v>0?'+':'')+p0(o.v);
+  const e=ev(s,o),tot=e.v*n,flat=ev(s,{...o,v:0}).v*n,m=price?simul(s,o,n,price):null,th=evThen(s);
+  const need=price&&flat?price/flat-1:null,top=pools(s).flatMap(x=>x.L.map(c=>({c,q:x.p/x.L.length}))).sort((a,b)=>b.c.p-a.c.p).slice(0,5);
+  $('rout').innerHTML=(price?`<p class="verdict">${tot>=price?'Rentable en moyenne':'Pas rentable en moyenne'} : ${eur(tot)} récupérés pour ${eur(price)} dépensés, soit ${p0(tot/price)} du prix.</p><p>${need>0?`Il faudrait que les cotes montent de <b>${p0(need)}</b> pour atteindre l’équilibre.`:'Les cotes actuelles couvrent déjà le prix.'} ${th==null?'':`Sur ${PER} mois, la valeur attendue de ce booster a varié de ${pct(th)}.`}</p>
+  <div class="kpi"><div><b class="num">${p1(m.win)}</b><span class="mut">Chance d’être gagnant</span></div><div><b class="num">${m.med?eur(m.med):'0 €'}</b><span class="mut">Résultat médian</span></div><div><b class="num">${m.lo?eur(m.lo):'0 €'} à ${m.hi?eur(m.hi):'0 €'}</b><span class="mut">8 ouvertures sur 10</span></div><div><b class="num">${tot>=price?'+':'−'}${eur(Math.abs(tot-price))}</b><span class="mut">Gain ou perte moyen</span></div></div>`:`<p class="verdict">Indiquez le prix payé : aucun prix de marché n’est connu pour ce format.</p>`)+
+  (NOTE[s.id]?`<p class="warn">${NOTE[s.id]}</p>`:'')+`<h3 class="sec">D’où vient la valeur d’un booster</h3>${e.D.map(x=>`<div class="rate"><span>${E(RA[x.r]||x.r)} <span class="mut">${x.L.length} carte${x.L.length>1?'s':''}</span></span><span class="mut">${x.p>=1?'chaque booster':'1 booster sur '+Math.round(1/x.p).toLocaleString('fr-FR')}</span><b class="num">${x.ev>=.005?eur(x.ev):'0 €'}</b></div>`).join('')}
+  <h3 class="sec">Vos chances sur les cartes les plus chères</h3>${top.map(({c,q})=>`<button class="top" data-card="${E(c.id)}"><b></b><span>${E(c.fr)} <span class="mut">${E(c.n)} · ${eur(c.p)} · 1 booster sur ${Math.round(1/q).toLocaleString('fr-FR')}</span></span><b class="num">${p1(1-(1-q)**n)}</b></button>`).join('')}<p style="margin-top:12px"><button data-set="${E(s.id)}">Voir la collection</button></p>`;
+  const R=SETS.filter(x=>RATES[x.id]&&PRICE(x,n)).map(x=>({s:x,r:ev(x,o).v*n/PRICE(x,n),e:ev(x,o).v*n,p:PRICE(x,n)})).sort((a,b)=>b.r-a.r);
+  $('rrank').innerHTML=R.map((x,i)=>`<button class="top" data-rent="${E(x.s.id)}"><b>${i+1}</b><span>${E(x.s.fr)} <span class="mut">${eur(x.e)} pour ${eur(x.p)}${NOTE[x.s.id]?' · incomplet':''}</span><span class="bar roi" style="display:block"><span style="width:${Math.min(100,x.r/1.5*100)}%;${x.r>=1?'background:var(--up)':''}"></span></span></span><b class="num">${p0(x.r)}</b></button>`).join('');
+}
+function filter(){
+  const q=norm($('q').value).split(/\s+/).filter(Boolean),ser=$('cser').value,r=$('crar').value,t=$('ctyp').value,lo=+$('pmin').value||0,hi=+$('pmax').value||Infinity,k=$('csort').value,nf=$('cfra').checked;
+  let L=tab=='set'?cur.cards:tab=='classeur'?CARDS.filter(c=>own[c.id]):CARDS;
+  L=L.filter(c=>c.p>=lo&&c.p<=hi&&(!r||rn(c)==r)&&(!t||c.ty==t)&&(tab!='cartes'||!ser||c.set.ser==ser)&&(!nf||!c.f)&&q.every(w=>c.s.includes(w)));
+  if(k=='evo'||k=='dn')L=L.filter(c=>c.evo!=null&&c.p>=5&&!c.f);
+  const f={d:(a,b)=>b.p-a.p,a:(a,b)=>(a.p||1e9)-(b.p||1e9),evo:(a,b)=>b.evo-a.evo,dn:(a,b)=>a.evo-b.evo,n:(a,b)=>a.i-b.i}[k];
+  hits=[...L].sort(f);
+}
+function drawList(){
+  filter();$('cser').hidden=tab!='cartes';
+  $('count').textContent=`${hits.length.toLocaleString('fr-FR')} carte${hits.length>1?'s':''}, ${eur(hits.reduce((t,c)=>t+c.p,0))} au total${['evo','dn'].includes($('csort').value)?' (cartes d’au moins 5 €, cotes solides)':''}`;
+  $('cards').innerHTML=hits.slice(0,shown).map(cell).join('');$('more').hidden=hits.length<=shown;
+}
+function drawBinder(){
+  const L=CARDS.filter(c=>own[c.id]),n=L.reduce((t,c)=>t+own[c.id],0),v=L.reduce((t,c)=>t+own[c.id]*c.p,0),b=[...L].sort((x,y)=>y.p-x.p)[0];
+  const m=new Map();for(const c of L)m.set(c.set,(m.get(c.set)||0)+1);
+  const pr=[...m].sort((x,y)=>y[1]/y[0].cards.length-x[1]/x[0].cards.length).slice(0,8);
+  $('v-classeur').innerHTML=`<h2>Mon classeur</h2>${L.length?`<div class="kpi"><div><b class="num">${eur(v)}</b><span class="mut">Valeur estimée</span></div><div><b>${n}</b><span class="mut">Cartes, doublons compris</span></div><div><b class="num">${eur(b.p)}</b><span class="mut">${E(b.fr)}, la plus chère</span></div></div><h3 class="sec">Collections les plus avancées</h3>${pr.map(([s,k])=>`<button class="top" data-set="${E(s.id)}"><b></b><span>${E(s.fr)}<span class="bar" style="display:block"><span style="width:${k/s.cards.length*100}%"></span></span></span><b class="num">${k} / ${s.cards.length}</b></button>`).join('')}`:`<p style="margin-top:10px">${ready?'Votre classeur est vide. Ouvrez une carte et touchez + pour l’ajouter : sa valeur et votre avancement par collection apparaîtront ici.':'Chargement du classeur…'}</p>`}<div class="tools"><button data-go="cartes">Ajouter des cartes</button>${L.length?'<button id="exp">Exporter en CSV</button>':''}<label for="imp" class="file">Importer un CSV<input id="imp" type="file" accept=".csv,text/csv"></label></div><p id="bmsg" role="status" class="mut"></p>`;
+}
+function openCard(c){
+  const u=x=>x?eur(x/META.usd):'–',R=[['Cote retenue',eur(c.p)],['Cardmarket, tendance',eur(c.trend)],['Cardmarket, moyenne 7 jours',eur(c.a7)],['Cardmarket, moyenne 30 jours',eur(c.a30)],['Cardmarket, offre la plus basse',eur(c.low)],['TCGplayer, marché américain',u(c.us)]];
+  if(c.first)R.push(['TCGplayer, 1re édition',u(c.first)]);if(c.rev)R.push(['TCGplayer, reverse',u(c.rev)]);if(c.evo!=null)R.push(['Tendance depuis le '+day(META.old),pct(c.evo)]);
+  $('dlg').dataset.id=c.id;
+  $('dlg').innerHTML=`<div class="det">${tile(c,'div')}<div><h3>${E(c.fr)}</h3><p class="mut">${c.en?E(c.en)+' · ':''}n° ${E(c.n)} · ${E(rn(c))}${c.ar?' · '+E(META.art[c.ar]):''}</p><p><button data-set="${E(c.set.id)}" style="margin-top:8px">${E(c.set.fr)}</button></p><dl>${R.map(x=>`<dt>${x[0]}</dt><dd class="num">${x[1]}</dd>`).join('')}</dl>${c.f?`<p class="warn">Cote fragile : ${c.f=='ecart'?'les deux marchés diffèrent d’un facteur 4 ou plus, la valeur la plus basse est retenue.':'un seul marché donne un prix.'} Vérifiez les ventes récentes.</p>`:''}<div class="qty"><span>Dans mon classeur</span><button data-q="-1" aria-label="Retirer un exemplaire" ${ready?'':'disabled'}>−</button><output>${own[c.id]||0}</output><button data-q="1" aria-label="Ajouter un exemplaire" ${ready?'':'disabled'}>+</button></div><p>${c.cm?`<a target="_blank" rel="noopener" href="https://www.cardmarket.com/fr/Pokemon/Products?idProduct=${+c.cm}">Voir sur Cardmarket</a> `:''}${c.tp?` · <a target="_blank" rel="noopener" href="https://www.tcgplayer.com/product/${+c.tp}">TCGplayer</a>`:''}</p></div><div id="hist"><p class="mut">Chargement de l’historique…</p></div></div><button data-close style="width:100%;margin-top:14px">Fermer</button>`;
+  if(!$('dlg').open)$('dlg').showModal();drawHist(c);
+}
+function view(){
+  for(const v of['collections','set','rentabilite','avenir','cartes','classeur','methode'])$('v-'+v).hidden=v!=tab;
+  $('list').hidden=!['set','cartes','classeur'].includes(tab)||(tab=='classeur'&&!Object.keys(own).length);
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.go==(tab=='set'?'collections':tab)?(b.setAttribute('aria-current','page'),b.parentNode.scrollLeft=b.offsetLeft-60):b.removeAttribute('aria-current'));
+  if(tab=='collections')drawSets();if(tab=='set')drawSet(cur);if(tab=='rentabilite')drawRent();if(tab=='avenir')drawNext();if(tab=='classeur')drawBinder();if(!$('list').hidden)drawList();
+}
+const slug=s=>'set-'+s.id.replace(/\./g,'-p-');
+function route(first){const h=location.hash.slice(1);const s=SETS.find(x=>slug(x)==h);cur=s||cur;tab=s?'set':['rentabilite','avenir','cartes','classeur','methode'].includes(h)?h:'collections';shown=60;if(first!==true&&$('dlg').open)$('dlg').close();view();if(first!==true){const y=document.querySelector('nav').getBoundingClientRect().top+scrollY;const t=document.querySelector('header').offsetHeight;if(scrollY>t)scrollTo(0,t)}}
+const go=h=>{if(location.hash.slice(1)==h)route();else location.hash=h};
+
+// Classeur : base privée sur claude.ai, stockage du navigateur dans le fichier autonome
+async function binder(){
+  const local=()=>{try{own=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{own={}}ready=true;save=()=>{try{localStorage.setItem(KEY,JSON.stringify(own))}catch{note('Le navigateur refuse l’enregistrement : exportez votre classeur en CSV.')}}};
+  const cl=window.claude;if(LIVE||!cl?.use){local();return view()}
+  const [db,user]=await Promise.all([cl.use('db'),cl.use('user')]);const id=user&&await user.id();
+  if(!db||!id){local();return view()}
+  const col=db.collection('data/users/'+id),chain={};
+  col.onSnapshot(sn=>{if(sn.metadata?.fromCache&&!sn.docs.length)return;if(Object.values(chain).some(x=>x.n))return;own={};for(const d of sn.docs)Object.assign(own,JSON.parse(d.data().cartes||'{}'));if(!sn.metadata?.fromCache)ready=true;if(tab!='collections')view();const c=byId[$('dlg').dataset.id];if($('dlg').open&&c)openCard(c)},()=>note('Classeur indisponible pour le moment.'));
+  save=c=>{const k=c.sid.replace(/\W/g,'_'),q=chain[k]||={n:0,p:Promise.resolve()};q.n++;q.p=q.p.then(()=>{const o={};for(const x of c.set.cards)if(x.sid==c.sid&&own[x.id])o[x.id]=own[x.id];return col.doc(k).set({cartes:JSON.stringify(o)})}).catch(()=>note('La dernière modification n’a pas été enregistrée. Réessayez.')).finally(()=>q.n--)};
+}
+const note=t=>{($('bmsg')||$('livemsg')).textContent=t};
+async function exportCsv(){
+  const q=x=>'"'+String(x).replace(/"/g,'""')+'"',L=CARDS.filter(c=>own[c.id]);
+  const data='\ufeff'+['id;nom;collection;numero;quantite;cote_eur',...L.map(c=>[q(c.id),q(c.fr),q(c.set.fr),q(c.n),own[c.id],c.p.toFixed(2).replace('.',',')].join(';'))].join('\r\n');
+  try{if(LIVE){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download='classeur-pokemon.csv';a.click()}else{const d=await window.claude?.use('downloads');if(!d)throw 0;await d.save({filename:'classeur-pokemon.csv',data})}}catch{note('Export annulé ou indisponible ici.')}
+}
+async function importCsv(f){
+  if(!ready)return;const touched=new Map();let n=0;
+  for(const l of(await f.text()).replace(/^\ufeff/,'').split(/\r?\n/).slice(1)){const m=l.match(/^"?([^";]+)"?;.*;(\d+);[^;]*$/),c=m&&byId[m[1]];if(c&&+m[2]>0){own[c.id]=+m[2];n++;touched.set(c.sid,c)}}
+  touched.forEach(c=>save(c));view();note(n?`${n} cartes importées.`:'Aucune carte reconnue : utilisez un CSV exporté depuis cet outil.');
+}
+// Extensions et produits à venir : calendrier vérifié le 30/12/2026, complété par les préventes détectées en direct
+const NEXT=[{g:'ME07: Flowing Fists',en:'Flowing Fists',fr:'Méga-Évolution – Poings Fluides',code:'ME07',date:'2027-02-06',facts:['Avant-premières en magasin dès le 23 janvier 2027, JCC Pokémon Live le 4 février.','Tête d’affiche : Méga-Lucario Z-ex, avec Méga-Absol Z-ex, Méga-Carchacrok Z-ex et Méga-Floréclat-ex.','Raretés annoncées : 11 illustrations rares, 17 ultra rares, 6 illustrations spéciales rares.','Set principal numéroté jusqu’à 080 ; plus de 110 cartes au total.']}];
+const CAL=[['2027-01-29','Collection Journée Pokémon 2027','Produit international, trois boosters et une promo Pikachu'],['2027-02-12','Mega Rayquaza ex Premium Tournament Collection','Coffret, annoncé en anglais'],['2027-03-06','Mega Evolution Stacking Tins','Boîtes empilables, annoncées en anglais']];
+const RUM=[['2027-02-19','MEGA x MEGA Parade','Japon'],['2027-05-21','Nouvelle série japonaise, trois extensions','Japon']];
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const left=d=>{const[y,m,j]=d.split('-');return Math.round((new Date(y,m-1,j)-today())/864e5)};
+const PNAME=[['Booster Pack','Booster'],['Booster Bundle','Bundle, 6 boosters'],['Elite Trainer Box','Coffret Dresseur d’Élite, 9 boosters'],['Booster Box','Display, 36 boosters'],['Build & Battle Box','Kit Stratégies et Combats']];
+function presale(g){const L=(META.pre||[]).find(x=>x[0]==g)?.[1]||[];const base=g.replace(/^[A-Z]+\d*:\s*/,'');return PNAME.map(([n,l])=>{const p=L.find(x=>x[0]==base+' '+n);return p?[l,p[1]]:null}).filter(Boolean)}
+function drawNext(){
+  const auto=(META.pre||[]).filter(x=>!NEXT.some(n=>n.g==x[0])).map(x=>({g:x[0],en:x[0].replace(/^[A-Z]+\d*:\s*/,''),fr:x[0].replace(/^[A-Z]+\d*:\s*/,''),code:(x[0].match(/^[A-Z]+\d*(?=:)/)||[''])[0],date:'',facts:['Repérée automatiquement chez TCGplayer. Date et contenu à confirmer.']}));
+  const L=[...NEXT,...auto].map(n=>({...n,set:SETS.find(s=>s.en==n.en)})).filter(n=>!(n.set&&n.date&&left(n.date)<=0));
+  const row=x=>`<div class="rate"><span>${E(x[1])}<br><span class="mut">${E(x[2])}</span></span><span class="mut">${day(x[0])}</span><b class="num">${left(x[0])} j</b></div>`;
+  $('v-avenir').innerHTML=`<h2>Les prochaines extensions</h2><p class="mut">Quand les cartes d’une extension sont référencées, elle rejoint d’elle-même le classement lors d’une actualisation.</p><div style="margin-top:20px">${L.map(n=>{const j=n.date?left(n.date):null,P=presale(n.g);return`<div class="next"><div><div class="j num">${j==null?'?':j>0?j+' j':'Sortie'}</div><p>${n.date?day(n.date):'Date inconnue'}</p></div><div><h3>${E(n.fr)}</h3><p class="mut">${E(n.code)}${n.en!=n.fr?' · '+E(n.en):''}</p><ul>${n.facts.map(f=>`<li>${E(f)}</li>`).join('')}</ul>${n.set?`<p><button data-set="${E(n.set.id)}">Voir les ${n.set.cards.length} cartes déjà référencées</button></p>`:'<p class="mut">Pas encore de cotes à l’unité : les cartes seront ajoutées dès leur référencement.</p>'}${P.length?`<h3 style="margin-top:16px">Prix du scellé en prévente</h3>${P.map(p=>`<div class="rate"><span>${E(p[0])}</span><span></span><b class="num">${eur(p[1]/META.usd)}</b></div>`).join('')}<p class="mut">Marché américain converti. Les préventes sont souvent plus chères qu’à la sortie.</p>`:''}</div></div>`}).join('')||'<p>Aucune extension annoncée pour le moment.</p>'}</div>
+  ${CAL.some(x=>left(x[0])>=0)?`<h3 class="sec">Autres produits datés</h3>${CAL.filter(x=>left(x[0])>=0).map(row).join('')}`:''}${RUM.some(x=>left(x[0])>=0)?`<h3 class="sec">Rumeurs, à ne pas prendre pour acquis</h3>${RUM.filter(x=>left(x[0])>=0).map(row).join('')}`:''}<p class="mut" style="margin-top:14px">Dates relevées le 30 décembre 2026. Les prix et les nouvelles extensions suivent les actualisations ; un changement de date doit être corrigé dans l’outil.</p>`;
+}
+// Nouvelles cartes et extensions : même logique que la construction de la base
+const NOSER=['tk','tcgp'],NOSET=['sve','mee','jumbo','sp','wp','rc','miscp','fut2020'];
+function mergeCatalog(fr,en,ix){
+  const ser={},frc=new Map(fr.cards.map(c=>[c.id,c])),frs=new Map(fr.sets.map(s=>[s.id,s])),ens=new Map(en.sets.map(s=>[s.id,s])),tr=new Map(CARDS.filter(c=>c.en).map(c=>[c.en,c.fr]));
+  for(const S of[...en.series,...fr.series])for(const s of S.sets){ser[s.id]=S.id;META.series[S.id]||=S.name}
+  const idx=(L,x)=>{x||='';let i=L.indexOf(x);if(i<0)i=L.push(x)-1;return i};let n=0;const added=[];
+  for(const c of en.cards){
+    const k=ix.cards[c.id]||{},q=k.thirdParty?.cardmarket||0,old=byId[c.id];if(old){if(q)old.cm=q;const g=frc.get(c.id);if(g&&g.sourceLanguage!='en'&&!old.en&&g.name!=old.fr){old.en=old.fr;old.fr=g.name;old.s+=' '+norm(g.name)}continue}
+    const sid=c.id.slice(0,-(c.localId.length+1));if(!ser[sid]||NOSER.includes(ser[sid])||NOSET.includes(sid))continue;
+    let set=setOf[sid];
+    if(!set){const e=ens.get(sid);if(!e)continue;set=setOf[sid]={id:sid,fr:frs.get(sid)?.name||e.name,en:e.name,ser:ser[sid],date:ix.sets[sid]||'',off:e.cardCount?.official||0,kind:/promo/i.test(e.name)||['pop','mc','misc'].includes(ser[sid])?'p':'x',sub:[],cards:[]};SETS.push(set);added.push(set.fr)}
+    META.path[sid]=ser[sid];const f=frc.get(c.id),fn=f&&f.sourceLanguage!='en'?f.name:tr.get(c.name)||c.name;
+    const ty=k.category=='Pokemon'?(k.types?.[0]||'').slice(0,3):k.category=='Trainer'?'Trn':(k.category||'').slice(0,3);
+    const x={i:CARDS.length,sid,n:c.localId,fr:fn,en:c.name==fn?'':c.name,r:idx(META.rar,k.rarity),ty,ar:idx(META.art,k.illustrator),img:f?.image?.includes('/fr/')?1:c.image?2:0,cm:q,tp:k.thirdParty?.tcgplayer||0,id:c.id,set};
+    x.s=norm(`${x.fr} ${x.en} ${x.n} ${META.art[x.ar]} ${set.fr} ${set.en}`);CARDS.push(byId[x.id]=x);n++;
+  }
+  return{n,added};
+}
+const gn=x=>x.replace(/^(SV|SWSH|ME|SM|XY)\d*\s*[:-]\s*/,'').replace(/^EX /,'').toLowerCase().replace(/&/g,'and').replace(/é/g,'e').replace(/[^a-z0-9]/g,''),GA={expedition:'expeditionbaseset',scarletandviolet151:'151',xybaseset:'xy',smbaseset:'sunandmoon',scarletandvioletbaseset:'scarletandviolet',swordandshieldbaseset:'swordandshield'};
+const BAD=/case|half|set of|art bundle|sleeved|exclusive|pokemon center|code|1st|sam.s|costco|build|bundle|lot|enhanced/i;
+function mergeSealed(d){
+  if(!(d.products?.length>500))throw 0;const G=new Map(),raw=new Map();
+  for(const p of d.products)if(p.market>0){const k=GA[gn(p.group)]||gn(p.group);(G.get(k)||G.set(k,[]).get(k)).push(p);(raw.get(p.group)||raw.set(p.group,[]).get(p.group)).push([p.name,p.market])}
+  const pick=(L,re,max)=>{const v=L.filter(p=>re.test(p.name)&&!BAD.test(p.name)&&p.market<max).map(p=>p.market);return v.length?Math.min(...v):null};
+  for(const s of SETS){const L=G.get(gn(s.en))||[];s.bp=pick(L,/booster pack/i,1e4);s.bb=pick(L,/booster box|booster display/i,5e4);s.etb=pick(L,/elite trainer box/i,5e4)}
+  const have=new Set(SETS.map(s=>gn(s.en)));META.pre=[...raw].filter(([g])=>!META.known.includes(g)&&(/^[A-Z]+\d*:/.test(g)||NEXT.some(n=>n.g==g))&&(!have.has(gn(g))||NEXT.some(n=>n.g==g)));
+}
+// Historique hebdomadaire : une ligne par carte [id, [Cardmarket], [TCGplayer]], en euros, 0 = pas de prix
+let HP=null;
+const hist=()=>HP||=(async()=>{const el=document.getElementById('histdata'),L=el?JSON.parse(el.textContent):await fetch('data/history.json').then(r=>{if(!r.ok)throw 0;return r.json()});return{d:L[0].slice(1),m:new Map(L.slice(1).map(x=>[x[0],x]))}})().catch(e=>{HP=null;throw e});
+const back=(d,m)=>{const[y,mo,j]=d.split('-').map(Number),last=new Date(Date.UTC(y,mo-m,0)).getUTCDate();return new Date(Date.UTC(y,mo-1-m,Math.min(j,last),12)).toISOString().slice(0,10)};
+const gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+// Point de comparaison des évolutions : relevé le plus proche de la date visée ; il avance avec la date des cotes
+async function setOld(m){
+  const t=back(META.date,m),H=await hist(),first=H.d.findIndex((_,i)=>H.d[i]>='2026-07-07');let k=first;
+  for(let i=first;i<H.d.length;i++)if(Math.abs(gap(H.d[i],t))<Math.abs(gap(H.d[k],t)))k=i;
+  if(gap(H.d[k],t)>10&&LIVE){ // fichier ancien : le relevé manquant est pris à la source
+    const r=await fetch(`${RAW}pamatechapps-png/pokepoke-prices/main/cardmarket/${t.slice(0,4)}/${t}.json.gz`);if(!r.ok)throw 0;
+    const o=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();if(Object.keys(o).length<1000)throw 0;
+    for(const c of CARDS){const x=o[c.cm];c.old=x?((c.fin=='f'?x.foil:x.normal)||0)/100:0}META.old=t;return}
+  for(const c of CARDS)c.old=H.m.get(c.id)?.[1][k]||0;META.old=H.d[k];
+}
+async function setPeriod(m){const p=PER;PER=m;try{await setOld(m);compute()}catch{PER=p}$('sper').value=$('cper').value=PER;keep();view()}
+// Séries d'une carte, complétées par la cote du jour
+async function series(c){
+  const H=await hist(),r=H.m.get(c.id),a=[],u=[];if(r)H.d.forEach((d,i)=>{if(d>='2026-07-07')a.push([d,r[1][i]||null]);if(r[2])u.push([d,r[2][i]||null])});
+  const l=H.d[H.d.length-1];if(META.date>l){if(c.trend>0)a.push([META.date,c.trend]);if(r?.[2]&&c.us>0)u.push([META.date,c.us/META.usd])}return[a,u]
+}
+// Indice d'une collection : médiane des rapports au premier prix, base 100
+async function setIndex(s,m){
+  const H=await hist(),lim=back(META.date,m),I=H.d.map((d,i)=>i).filter(i=>H.d[i]>='2026-07-07'&&gap(lim,H.d[i])>=-5),out=[];
+  const R=s.cards.map(c=>H.m.get(c.id)?.[1]).filter(Boolean);
+  const b=I.find(i=>R.filter(r=>r[i]>=2).length>=8);if(b==null)return[];const L=R.filter(r=>r[b]>=2);
+  for(const i of I)if(i>=b){const v=L.filter(r=>r[i]>0).map(r=>r[i]/r[b]*100);if(v.length>=8)out.push([H.d[i],med(v)])}return out;
+}
+const sd=d=>new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const plots=new Map(),ro=new ResizeObserver(L=>{for(const e of L)plots.get(e.target)?.()});
+function plot(box,S,fmt){
+  S=S.filter(s=>s.pts.some(p=>p[1]!=null));for(const k of plots.keys())if(!k.isConnected){ro.unobserve(k);plots.delete(k)}
+  const all=S.flatMap(s=>s.pts.filter(p=>p[1]!=null)),D=[...new Set(S.flatMap(s=>s.pts.map(p=>p[0])))].sort();
+  if(all.length<2||D.length<2){box.innerHTML='<p class="mut">Pas assez de relevés sur cette période.</p>';return}
+  let lo=Math.min(...all.map(p=>p[1])),hi=Math.max(...all.map(p=>p[1]));const pad=(hi-lo||hi*.1||1)*.1;lo=Math.max(0,lo-pad);hi+=pad;
+  const raw=(hi-lo)/3,e=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(x=>x*e>=raw)*e,T=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)T.push(v);
+  box.innerHTML=`${S.length>1?`<div class="lg">${S.map(s=>`<span style="--k:${s.col}">${E(s.name)}</span>`).join('')}</div>`:''}<div class="plot"><svg role="img" aria-label="${E(S.map(s=>s.name).join(' et '))}, du ${sd(D[0])} au ${sd(D[D.length-1])}"></svg><div class="tip" hidden></div></div><details><summary>Voir les chiffres</summary><div class="scroll" style="overflow-x:auto"><table><tr><th>Date</th>${S.map(s=>`<th>${E(s.name)}</th>`).join('')}</tr>${[...D].reverse().map(d=>`<tr><td>${sd(d)}</td>${S.map(s=>`<td class="num">${(v=>v==null?'–':fmt(v))(s.pts.find(p=>p[0]==d)?.[1])}</td>`).join('')}</tr>`).join('')}</table></div></details>`;
+  const svg=box.querySelector('svg'),tip=box.querySelector('.tip'),h=210,L=62,B=182,U=8;let W=0,X;
+  const Y=v=>B-(v-lo)/(hi-lo)*(B-U);
+  const draw=()=>{W=svg.clientWidth;if(!W)return;const t0=Date.parse(D[0]),t1=Date.parse(D[D.length-1]);X=d=>L+(Date.parse(d)-t0)/(t1-t0)*(W-L-10);
+    const path=s=>{let o='',pen=false;for(const p of s.pts){if(p[1]==null){pen=false;continue}o+=(pen?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);pen=true}return o};
+    const xs=[D[0],D[D.length>>1],D[D.length-1]];
+    svg.setAttribute('viewBox',`0 0 ${W} ${h}`);svg.innerHTML=T.map(v=>`<path d="M${L} ${Y(v)}H${W-10}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${E(fmt(v,1))}</text>`).join('')+xs.map((d,i)=>`<text x="${i==1?(L+W-10)/2:X(d)}" y="204" text-anchor="${['start','middle','end'][i]}">${i==1?sd(D.reduce((a,x)=>Math.abs(X(x)-(L+W-10)/2)<Math.abs(X(a)-(L+W-10)/2)?x:a)):sd(d)}</text>`).join('')+S.map(s=>`<path d="${path(s)}" fill="none" stroke="${s.col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join('')+'<g class="hov"></g>'};
+  const move=ev=>{if(!X)return;const x=(ev.clientX-svg.getBoundingClientRect().left),d=D.reduce((a,b)=>Math.abs(X(b)-x)<Math.abs(X(a)-x)?b:a),V=S.map(s=>[s,s.pts.find(p=>p[0]==d)?.[1]]).filter(v=>v[1]!=null);
+    svg.querySelector('.hov').innerHTML=`<path d="M${X(d)} ${U}V${B}" stroke="var(--mut)"/>`+V.map(([s,v])=>`<circle cx="${X(d)}" cy="${Y(v)}" r="5" fill="${s.col}" stroke="var(--bg)" stroke-width="2"/>`).join('');
+    tip.innerHTML=`<b>${sd(d)}</b>${V.map(([s,v])=>`<br>${S.length>1?E(s.name)+' : ':''}${E(fmt(v))}`).join('')}`;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-w,X(d)>W/2?X(d)-w-12:X(d)+12))+'px'};
+  svg.onpointermove=svg.onpointerdown=move;svg.onpointerleave=()=>{tip.hidden=true;const g=svg.querySelector('.hov');if(g)g.innerHTML=''};
+  plots.set(svg,draw);ro.observe(svg);draw();
+}
+const PB=(k,cur)=>`<div class="per" role="group" aria-label="Période">${[1,3,6,12].map(m=>`<button data-${k}="${m}" aria-pressed="${m==cur}">${m==12?'Tout':m+' mois'}</button>`).join('')}</div>`;
+let cardPer=6,setPer=6;
+async function drawHist(c){
+  const box=$('hist');if(!box)return;
+  try{const[a,u]=await series(c);if($('dlg').dataset.id!=c.id||!$('hist'))return;const lim=back(META.date,cardPer),cut=P=>P.filter(p=>gap(lim,p[0])>=-5),A=cut(a),V=A.filter(p=>p[1]!=null);
+    let txt='';if(V.length>1){const mn=V.reduce((x,y)=>y[1]<x[1]?y:x),mx=V.reduce((x,y)=>y[1]>x[1]?y:x),f=V[0],l=V[V.length-1];txt=`<p>Tendance Cardmarket depuis le ${day(f[0])} : <b>${pct(l[1]/f[1]-1)}</b>. Plus bas ${eur(mn[1])} (${sd(mn[0])}), plus haut ${eur(mx[1])} (${sd(mx[0])}).</p>`}
+    box.innerHTML=`<h3>Évolution du prix</h3>${PB('cp',cardPer)}${txt}<div id="hplot" style="margin-top:10px"></div>`;
+    plot($('hplot'),[{name:'Cardmarket, tendance',col:'var(--c1)',pts:A},{name:'TCGplayer, converti',col:'var(--c2)',pts:cut(u)}],eur);
+  }catch{if($('hist'))$('hist').innerHTML='<p class="mut">Historique indisponible pour le moment.</p>'}
+}
+async function drawSetHist(s){
+  const box=$('shist');if(!box)return;
+  try{const P=await setIndex(s,setPer);if(cur!=s||!$('shist'))return;const l=P[P.length-1];
+    box.innerHTML=`<h3 class="sec">Évolution de la collection</h3>${PB('sp',setPer)}<p class="mut">Indice base 100 : évolution médiane des cartes qui valaient au moins 2 € au départ.${l?` Aujourd’hui ${l[1].toLocaleString('fr-FR',{maximumFractionDigits:0})}.`:''}</p><div id="splot"></div>`;
+    plot($('splot'),[{name:'Indice',col:'var(--c1)',pts:P}],v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1}));
+  }catch{box.innerHTML=''}
+}
+const RAW='https://raw.githubusercontent.com/';
+// Cotes en direct (fichier autonome seulement : la page hébergée ne peut pas joindre ces sources)
+let busy=false,last=0,stamp='';
+const hm=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),say=t=>$('livemsg').textContent=t;
+async function refresh(auto){
+  if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='Actualisation…';
+  try{
+    if(!LIVE){const m=await fetch('data/meta.json',{cache:'no-store'}).then(r=>r.json()),d=(Array.isArray(m)?m[0]:m).date;if(d>META.date)return location.reload();say(`Cotes du ${day(META.date)}. Cette page en ligne ne peut pas joindre les sources : ouvrez le fichier cote-cartes-pokemon.html pour les cotes en direct.`);return}
+    if(!auto)say('Téléchargement des cotes…');
+    const get=u=>fetch(RAW+u,{cache:'no-cache',signal:AbortSignal.timeout(90000)}).then(r=>{if(!r.ok)throw 0;return r.json()}),Z='ZyzyThePizi/pokemon-price-data/main/prices/',P='pamatechapps-png/pokepoke-prices/main/';
+    const R=await Promise.allSettled([Z+'latest.json',Z+'tcgplayer.json','brentsharon/pokesave-data/main/data/sealed-prices.json',P+'catalog-fr.json',P+'catalog-en.json',P+'card-index.json'].map(get)),v=R.map(x=>x.value),ko=[];
+    if(!v[0]||!v[1])throw 0;
+    const sig=v[0].generatedAt+v[1].generatedAt+(v[2]?.updatedAt||'')+(v[4]?.cards.length||'');last=Date.now();
+    if(sig==stamp){say(`Déjà à jour à ${hm()} : aucun nouveau relevé depuis celui du ${rel(v[0].generatedAt)}.`);return}
+    const s0=SETS.find(x=>x.id==$('rset').value),pr0=PRICE(s0,+$('rfmt').value),mine=$('rprix').value!=(pr0?pr0.toFixed(2):'');
+    const before=new Map(CARDS.map(c=>[c.id,c.p]));let nw={n:0,added:[]};
+    try{if(!v[3]||!v[4]||!v[5])throw 0;nw=mergeCatalog(v[3],v[4],v[5])}catch{ko.push('le catalogue')}
+    applyLive(v[0],v[1]);
+    try{mergeSealed(v[2])}catch{ko.push('le scellé')}
+    try{await setOld(PER)}catch{}
+    compute();const ch=CARDS.filter(c=>before.has(c.id)&&Math.abs(c.p-before.get(c.id))>Math.max(.005,c.p*.006)).length;stamp=ko.length?'':sig;
+    fill();if(!mine)setPrice();head();if(document.activeElement?.closest?.('main')&&auto===true&&tab=='rentabilite')drawRent();else view();
+    say(`Actualisé à ${hm()}, relevé du ${rel(v[0].generatedAt)} : ${ch.toLocaleString('fr-FR')} ${ch>1?'cotes modifiées':'cote modifiée'}${nw.n?`, ${nw.n} ${nw.n>1?'nouvelles cartes':'nouvelle carte'}`:''}${nw.added.length?` (${nw.added.join(', ')})`:''}.${ko.length?` Non mis à jour : ${ko.join(' et ')}.`:''}`);
+  }catch{say(`Actualisation impossible à ${hm()} (hors ligne ou source indisponible). Cotes du ${day(META.date)} conservées.`)}
+  finally{busy=false;$('refresh').disabled=false;$('refresh').textContent='Actualiser'}
+}
+const rel=t=>new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+function applyLive(a,b){
+  const cm=new Map(a.rows.map(r=>[r[0],r])),us={};for(const r of b.rows)(us[r[0]]||={})[r[1]]=r[2];
+  if(cm.size<1000)throw 0;
+  for(const c of CARDS){const r=cm.get(c.cm);if(r){c.low=r[1];c.trend=r[2]||r[7];c.a7=r[4];c.a30=r[5]||r[8];c.fin=r[2]?'n':'f'}const u=us[c.id];if(u){c.us=u.n||u.h||u['']||u.r;c.first=u['1h']||u['1n'];c.rev=u.n||u.h?u.r:null}}
+  META.date=(a.sourceCreatedAt||a.generatedAt).slice(0,10);
+}
+function head(){
+  const L=SETS.filter(s=>s.kind=='x').sort((a,b)=>b.v-a.v),r=L.find(s=>s.date>='2019');
+  $('lead').innerHTML=`<b>${E(L[0].fr)}</b> (${L[0].date.slice(0,4)}) est l’extension la plus chère à compléter : <b class="num">${eur(L[0].v)}</b>. ${CARDS.length.toLocaleString('fr-FR')} cartes, ${SETS.length} collections, cotes du ${day(META.date)}.`;
+  $('fan').innerHTML=CARDS.filter(c=>!c.f&&c.set.kind=='x').sort((a,b)=>b.p-a.p).slice(0,12).map(c=>tile(c)).join('');
+  $('stamp').textContent=`Cotes du ${day(META.date)}. 1 € = ${String(META.usd).replace('.',',')} $. Sources : TCGdex, Cardmarket, TCGplayer via TCGCSV, CardCorpus. Taux de tirage : TCGplayer, eBay, relevés communautaires.`;
+}
+const FIELDS=['sq','sser','ssort','sprom','q','csort','cser','crar','ctyp','pmin','pmax','cfra','rset','rfmt','rprix','rfrais','rmin','rvar','sper','cper'];
+const keep=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify(Object.fromEntries(FIELDS.map(i=>[i,$(i).type=='checkbox'?$(i).checked:$(i).value]))))}catch{}};
+async function load(){
+  if(SOLO)return window.__DATA;
+  const r=await fetch('data/cards.json');let got=0;const rd=r.body.getReader(),parts=[];for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('lead').textContent=`Chargement de la base de cartes… ${(got/1e6).toFixed(1).replace('.',',')} Mo`}
+  const[s,m]=await Promise.all(['sets','meta'].map(f=>fetch(`data/${f}.json`).then(x=>x.json())));
+  return{cards:JSON.parse(await new Blob(parts).text()),sets:s,meta:Array.isArray(m)?m[0]:m};
+}
+function fill(){
+  const F=['sser','cser','crar','ctyp','rset'],keepv=F.map(i=>$(i).value);
+  const op=(L,t)=>`<option value="">${t}</option>`+L.map(([v,l])=>`<option value="${E(v)}">${E(l)}</option>`).join('');
+  const sr=[...new Set(SETS.map(s=>s.ser))].map(x=>[x,META.series[x]||x]);$('sser').innerHTML=$('cser').innerHTML=op(sr,'Toutes les époques');
+  $('crar').innerHTML=op([...new Set(CARDS.map(rn))].sort((a,b)=>a.localeCompare(b,'fr')).map(x=>[x,x]),'Toutes les raretés');$('ctyp').innerHTML=op(Object.entries(TY).map(([k,v])=>[k,v[0]]),'Tous les types');
+  $('rset').innerHTML=SETS.filter(s=>RATES[s.id]).reverse().map(s=>`<option value="${E(s.id)}">${E(s.fr)}</option>`).join('');
+  F.forEach((i,k)=>{if(keepv[k])$(i).value=keepv[k]});
+}
+async function start(){
+  const D=await load();META=D.meta;SETS=D.sets;for(const s of SETS)for(const i of[s.id,...s.sub])setOf[i]=s;
+  CARDS=D.cards.map((r,i)=>{const[sid,n,fr,en,ra,ty,ar,img,cm,tp,low,trend,a7,a30,us,first,rev,old]=r,c={i,sid,n,fr,en,r:ra,ty,ar,img,cm,tp,low,trend,a7,a30,us,first,rev,old,id:sid+'-'+n,set:setOf[sid]};c.s=norm(`${fr} ${en} ${n} ${META.art[ar]} ${c.set.fr} ${c.set.en}`);return byId[c.id]=c});
+  compute();
+  fill();$('rset').value='me05';setPrice();
+  try{const o=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');for(const i of FIELDS)if(i in o)$(i).type=='checkbox'?$(i).checked=o[i]:$(i).value=o[i]}catch{}
+  const nf=CARDS.filter(c=>c.f).length;
+  $('v-methode').innerHTML=`<h2>Comment lire ces cotes</h2><h3>Cote retenue</h3><p>C’est la médiane de trois chiffres Cardmarket : tendance, moyenne 7 jours et moyenne 30 jours. Elle amortit les ventes aberrantes. Sans prix Cardmarket, la cote vient de TCGplayer, convertie en euros.</p><h3>Cotes fragiles</h3><p>${nf.toLocaleString('fr-FR')} cartes sont marquées « fragile ». Soit les deux marchés diffèrent d’un facteur 4 ou plus, et la valeur basse est retenue. Soit une carte d’au moins 50 € n’a qu’une seule source.</p><h3>État et langue</h3><p>Cardmarket mélange toutes les langues et tous les états. Pour les cartes anciennes, un exemplaire neuf ou gradé peut valoir bien plus, un exemplaire abîmé bien moins. Les holos des années 1999 à 2007 sont donc plutôt sous-évaluées ici. La 1re édition est indiquée à part dans la fiche.</p><h3>Valeur d’une collection</h3><p>C’est la somme d’un exemplaire de chaque carte, versions secrètes et sous-séries incluses, sans les reverses. Ce n’est pas ce que rapporte l’ouverture de boosters, car les taux de tirage ne sont pas pris en compte.</p><h3>Scellé</h3><p>Boosters, displays et coffrets : prix du marché américain TCGplayer convertis, hors taxes et port. Les prix en France peuvent s’en écarter. Pour les séries anciennes, il s’agit souvent de très rares ventes ; les annonces isolées extrêmes sont retirées.</p><h3>Évolution et historique</h3><p>Les courbes reprennent un relevé par semaine : Cardmarket depuis le 7 juillet 2026, TCGplayer depuis le 30 juin 2026, avec un trou du 22 septembre au 20 octobre pour TCGplayer. Les dollars sont convertis au taux du jour. Pour les hausses et baisses, la tendance Cardmarket est comparée au relevé le plus proche de la période choisie. L’évolution porte sur les cartes qui valaient alors au moins 2 €. Pour une collection, c’est la médiane de toutes ces cartes. Pour une carte seule, les écarts au-delà du triple ou sous le tiers ne sont pas affichés, car ils viennent souvent d’une vente isolée.</p><h3>Rentabilité</h3><p>Pour chaque rareté : taux de tirage × cote moyenne de ses cartes, en supposant que toutes les cartes d’une même rareté sont aussi fréquentes. Les taux viennent de comptages publiés, surtout par TCGplayer (de 700 à plus de 8 000 boosters selon l’extension) ; The Pokémon Company n’en publie pas. Les plus rares reposent sur très peu de tirages. La chance d’être gagnant vient de 4 000 ouvertures simulées. L’évolution passée ne prédit pas la suite : le curseur sert à tester des hypothèses.</p><h3>Actualisation</h3><p>${LIVE?'Cette version':'Le fichier autonome'} recharge cotes, scellé et nouvelles cartes à l’ouverture, toutes les 30 minutes tant qu’il est affiché, et quand vous touchez « Actualiser ». Les sources publient un relevé par jour environ : entre deux relevés, rien ne change.${LIVE?'':' Cette page en ligne garde les cotes de sa dernière mise à jour.'}</p><h3>Hors périmètre</h3><p>Les cartes japonaises, les cartes gradées, le jeu mobile Pocket et les kits du dresseur ne sont pas inclus.</p>`;
+  head();route(true);if(+$('sper').value!=3)setPeriod(+$('sper').value);else $('cper').value=3;
+  if(LIVE){refresh();setInterval(()=>{if(!document.hidden)refresh(true)},18e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>18e5)refresh(true)})}else say(`Cotes du ${day(META.date)}. En direct dans le fichier cote-cartes-pokemon.html.`)
+  binder().catch(()=>note('Classeur indisponible pour le moment.'));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(e.target==$('dlg'))return $('dlg').close();if(!b||!META)return;const d=b.dataset;
+  if(d.go)go(d.go);else if(d.rent){$('rset').value=d.rent;setPrice();keep();if(tab=='rentabilite'){drawRent();$('v-rentabilite').scrollIntoView()}else go('rentabilite')}else if(d.set){const s=SETS.find(x=>x.id==d.set);for(const i of['q','crar','ctyp','pmin','pmax'])$(i).value='';$('cfra').checked=false;go(slug(s))}else if(d.card)openCard(byId[d.card]);else if(d.cp){cardPer=+d.cp;drawHist(byId[$('dlg').dataset.id])}else if(d.sp){setPer=+d.sp;drawSetHist(cur)}else if('close'in d)$('dlg').close();
+  else if(d.q&&ready){const c=byId[$('dlg').dataset.id],n=Math.max(0,(own[c.id]||0)+ +d.q);if(n)own[c.id]=n;else delete own[c.id];save(c);$('dlg').querySelector('output').textContent=n}
+  else if(b.id=='more'){shown+=60;drawList()}else if(b.id=='refresh')refresh();else if(b.id=='exp')exportCsv();
+  else if(b.id=='creset'){for(const i of['q','cser','crar','ctyp','pmin','pmax'])$(i).value='';$('cfra').checked=false;$('csort').value='d';shown=60;keep();drawList()}
+});
+$('dlg').addEventListener('close',()=>{if(tab!='collections'&&META)view()});
+let tm;document.addEventListener('input',e=>{if(!META)return;const i=e.target.id;if(i=='imp')return;if(!FIELDS.includes(i))return;if(i=='sper'||i=='cper')return void setPeriod(+e.target.value);clearTimeout(tm);tm=setTimeout(()=>{if(i=='rset'||i=='rfmt')setPrice();keep();if(i[0]=='r')drawRent();else if(i[0]=='s')drawSets();else{shown=60;drawList()}},120)});
+document.addEventListener('change',e=>{if(e.target.id=='imp'&&e.target.files[0])importCsv(e.target.files[0])});
+addEventListener('hashchange',()=>META&&route());
+start().catch(()=>{$('lead').textContent='La base de cartes n’a pas pu être chargée. Rechargez la page.'});
+window.__t={refresh,mergeCatalog,mergeSealed,setOld,setPeriod,series,setIndex,hist,back,drawNext,ev,simul,pools,evThen,PRICE,RATES,cote,med,evol,applyLive,get:()=>({SETS,CARDS,META})};
+}
+</script></body></html>
