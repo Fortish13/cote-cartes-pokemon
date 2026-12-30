@@ -1,0 +1,55 @@
+name: Mettre à jour et publier le site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Ranger les fichiers dans leurs dossiers
+        run: |
+          mkdir -p history scripts site
+          for f in 20*.json.gz; do if [ -f "$f" ]; then mv "$f" history/; fi; done
+          if [ -f build.py ]; then mv build.py scripts/; fi
+          if [ -f groupes_connus.json ]; then mv groupes_connus.json scripts/; fi
+          if [ -f index.html ]; then mv index.html site/; fi
+          rm -f download site.yml
+          printf 'site/data/\n__pycache__/\n' > .gitignore
+      - name: Télécharger les cotes et construire les données
+        run: python scripts/build.py
+      - name: Enregistrer le rangement et le relevé hebdomadaire
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Mise à jour automatique"
+            git push
+          fi
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
